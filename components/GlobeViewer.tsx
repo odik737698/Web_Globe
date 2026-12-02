@@ -224,9 +224,9 @@ export default function GlobeViewer({
   const polygonCapColor = useCallback(
     (datum: object) => {
       const iso = (datum as CountryFeature).properties.iso3;
-      if (iso && iso === selectedCode) return "rgba(34, 211, 238, 0.78)";
-      if (iso && iso === hoveredIso) return "rgba(103, 232, 249, 0.5)";
-      return "rgba(56, 189, 248, 0.07)";
+      if (iso && iso === selectedCode) return "rgba(34, 211, 238, 0.82)";
+      if (iso && iso === hoveredIso) return "rgba(255, 255, 255, 0.22)";
+      return "rgba(255, 255, 255, 0.05)";
     },
     [hoveredIso, selectedCode],
   );
@@ -234,8 +234,8 @@ export default function GlobeViewer({
   const polygonSideColor = useCallback(
     (datum: object) => {
       const iso = (datum as CountryFeature).properties.iso3;
-      if (iso && iso === selectedCode) return "rgba(8, 145, 178, 0.55)";
-      return "rgba(15, 118, 110, 0.12)";
+      if (iso && iso === selectedCode) return "rgba(8, 145, 178, 0.5)";
+      return "rgba(255, 255, 255, 0.03)";
     },
     [selectedCode],
   );
@@ -243,10 +243,11 @@ export default function GlobeViewer({
   const polygonStrokeColor = useCallback(
     (datum: object) => {
       const iso = (datum as CountryFeature).properties.iso3;
-      if (iso && iso === selectedCode) return "#67e8f9";
-      return "rgba(148, 163, 184, 0.25)";
+      if (iso && iso === selectedCode) return "#22d3ee";
+      if (iso && iso === hoveredIso) return "rgba(255, 255, 255, 0.5)";
+      return "rgba(255, 255, 255, 0.16)";
     },
-    [selectedCode],
+    [selectedCode, hoveredIso],
   );
 
   const polygonLabel = useCallback(
@@ -301,11 +302,10 @@ export default function GlobeViewer({
           width={width}
           height={height}
           backgroundColor="rgba(0,0,0,0)"
-          globeImageUrl="/textures/earth-dark.jpg"
-          bumpImageUrl="/textures/earth-topology.png"
+          globeImageUrl="/textures/earth-blue-marble.jpg"
           showAtmosphere
           atmosphereColor="#22d3ee"
-          atmosphereAltitude={0.16}
+          atmosphereAltitude={0.12}
           polygonsData={features}
           polygonGeoJsonGeometry="geometry"
           polygonAltitude={polygonAltitude}
