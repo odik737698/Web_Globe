@@ -3,25 +3,89 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #04060e;
+  --foreground: #e6edf7;
+  --accent: #22d3ee;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: rgb(148 163 184 / 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  background-color: var(--background);
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(34 211 238 / 0.28);
+  color: #ecfeff;
+}
+
+/* Scrollbar bertema ruang angkasa */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #060a16;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+  border: 2px solid #060a16;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Lapisan bintang untuk latar luar angkasa (tanpa gambar). */
+  .space-stars {
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.75), transparent),
+      radial-gradient(1px 1px at 120px 80px, rgba(165, 243, 252, 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 200px 40px, rgba(255, 255, 255, 0.55), transparent),
+      radial-gradient(1px 1px at 300px 150px, rgba(196, 181, 253, 0.65), transparent),
+      radial-gradient(1px 1px at 80px 200px, rgba(255, 255, 255, 0.5), transparent),
+      radial-gradient(1.5px 1.5px at 260px 260px, rgba(125, 211, 252, 0.45), transparent);
+    background-size: 340px 300px;
+    background-repeat: repeat;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+}
+
+/* Hormati preferensi pengguna yang tidak nyaman dengan animasi. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
