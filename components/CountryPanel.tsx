@@ -330,7 +330,6 @@ export default function CountryPanel({
                 fill
                 sizes="(max-width: 768px) 100vw, 400px"
                 className="scale-110 object-cover opacity-40 blur-sm"
-                priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-night-900 via-night-900/60 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex items-end gap-3 px-5 pb-3">
